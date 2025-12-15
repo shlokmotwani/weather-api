@@ -9,12 +9,12 @@ public class WeatherResponseDTO {
     private String address;
     private String timezone;
     private String description;
-    private float tempMax;
-    private float tempMin;
-    private float tempAvg;
-    private float dew;
-    private float humidity;
-    private float windSpeed;
+    private double tempMax;
+    private double tempMin;
+    private double tempAvg;
+    private double dew;
+    private double humidity;
+    private double windSpeed;
     private String sunrise;
     private String sunset;
 }
