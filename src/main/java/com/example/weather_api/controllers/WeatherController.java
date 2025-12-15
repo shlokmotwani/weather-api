@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/api/weather")
@@ -18,7 +19,7 @@ public class WeatherController {
     }
 
     @GetMapping()
-    public WeatherResponseDTO getWeatherInfo(@RequestBody WeatherRequestDTO weatherRequestDTO){
-        return weatherService.getWeatherInfo(weatherRequestDTO);
+    public Mono<WeatherResponseDTO> getWeatherInfo(@RequestBody WeatherRequestDTO weatherRequestDTO){
+        return weatherService.getWeather(weatherRequestDTO);
     }
 }

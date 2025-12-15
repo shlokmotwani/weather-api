@@ -1,13 +1,30 @@
 package com.example.weather_api.services;
 import com.example.weather_api.dtos.WeatherRequestDTO;
 import com.example.weather_api.dtos.WeatherResponseDTO;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
 
 @Service
 public class VisualCrossingWeatherService implements IWeatherService {
 
+    private final WebClient webClient;
+
+    @Value("${VISUAL_CROSSING_API_KEY}")
+    private String apiKey;
+
+    public VisualCrossingWeatherService(WebClient webClient){
+        this.webClient = webClient;
+    }
+
     @Override
-    public WeatherResponseDTO getWeatherInfo(WeatherRequestDTO address) {
-        return new WeatherResponseDTO();
+    public Mono<WeatherResponseDTO> getWeather(WeatherRequestDTO dto) {
+        String address = dto.getAddress();
+        Mono<WeatherResponseDTO> weatherResponseMono =  webClient.get()
+                .uri("{address}?unitGroup=us&key={apiKey}", address, apiKey)
+                .retrieve()
+                .bodyToMono(WeatherResponseDTO.class);
+        return weatherResponseMono;
     }
 }
