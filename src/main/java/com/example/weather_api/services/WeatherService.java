@@ -5,7 +5,5 @@ import reactor.core.publisher.Mono;
 import java.util.Optional;
 
 public interface WeatherService {
-    Mono<WeatherResponseDTO> getWeather(WeatherRequestDTO weatherRequestDTO);
-    Optional<WeatherResponseDTO> getWeatherFromCache(WeatherRequestDTO weatherRequestDTO);
-    Mono<WeatherResponseDTO> getWeatherFromAPI(WeatherRequestDTO weatherRequestDTO);
+    WeatherResponseDTO getWeather(WeatherRequestDTO weatherRequestDTO);
 }

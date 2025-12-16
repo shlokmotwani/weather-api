@@ -16,7 +16,7 @@ public class WeatherController {
     }
 
     @GetMapping
-    public Mono<WeatherResponseDTO> getWeather(@RequestParam("address") String address){
+    public WeatherResponseDTO getWeather(@RequestParam("address") String address){
         WeatherRequestDTO weatherRequestDTO = new WeatherRequestDTO();
         weatherRequestDTO.setAddress(address);
         return weatherService.getWeather(weatherRequestDTO);
