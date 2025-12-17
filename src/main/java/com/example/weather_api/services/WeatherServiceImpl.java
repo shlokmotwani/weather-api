@@ -6,9 +6,7 @@ import com.example.weather_api.services.caches.WeatherCache;
 import com.example.weather_api.services.providers.WeatherProvider;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
-
 import java.time.Duration;
-import java.util.Optional;
 
 @Service
 public class WeatherServiceImpl implements WeatherService {
